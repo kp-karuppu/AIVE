@@ -1,0 +1,79 @@
+# =============================================================
+# Python cache — never commit
+# =============================================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# =============================================================
+# Virtual environments
+# =============================================================
+venv/
+env/
+.venv/
+.env
+
+# =============================================================
+# Checkpoints — weights are too large for git
+# Share via Google Drive or HuggingFace Hub instead
+# =============================================================
+checkpoints/*.pth
+checkpoints/*.pt
+checkpoints/best.pth
+checkpoints/last.pth
+!checkpoints/.gitkeep
+
+# =============================================================
+# Logs and training runs — machine specific, regenerated
+# =============================================================
+logs/*
+runs/*
+!logs/.gitkeep
+
+# =============================================================
+# Dataset — do not commit images (too large)
+# Annotations ARE committed so repo shows dataset format
+# =============================================================
+data/mini_coco/train/
+data/mini_coco/val/
+data/mini_coco/test/
+!data/mini_coco/annotations/
+
+# =============================================================
+# Jupyter notebooks
+# =============================================================
+*.ipynb
+.ipynb_checkpoints/
+
+# =============================================================
+# OS generated files
+# =============================================================
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# =============================================================
+# IDEs
+# =============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =============================================================
+# Temp and debug files
+# =============================================================
+*.tmp
+_tmp_*
+*.pth.tmp
+debug_*.png
+debug_*.jpg

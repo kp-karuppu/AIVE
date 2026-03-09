@@ -1,0 +1,96 @@
+# =============================================================
+# CIN-V2 Configuration
+# AIVE_DEMO/configs/config.yaml
+# =============================================================
+
+model:
+  num_classes: 10
+  channels: 64
+  input_size: 320
+  grid_sizes: [20, 10, 5]          # P3, P4, P5
+
+data:
+  train_dir:        data/mini_coco/train
+  valid_dir:        data/mini_coco/val
+  test_dir:         data/mini_coco/test
+  train_ann:        data/mini_coco/annotations/instances_train.json
+  valid_ann:        data/mini_coco/annotations/instances_val.json
+  test_ann:         data/mini_coco/annotations/instances_test.json
+  num_workers:      2
+  pin_memory:       false           # false for CPU-only machines
+
+training:
+  epochs:           100
+  batch_size:       8
+  learning_rate:    0.001
+  weight_decay:     0.0005
+  lr_scheduler:     cosine          # cosine | step | none
+  warmup_epochs:    3
+  grad_clip:        10.0            # max gradient norm
+
+loss:
+  w_ciou:           2.0
+  w_focal:          1.0
+  w_obj:            1.0
+  focal_alpha:      0.25
+  focal_gamma:      2.0
+
+target_assignment:
+  scales:           [20, 10, 5]
+  radius:           1.5             # expansion radius for small objects
+  strides:          [16, 32, 64]    # pixels per cell at each scale
+
+nms:
+  score_threshold:  0.25
+  iou_threshold:    0.45
+  max_detections:   100
+
+eval:
+  iou_thresholds:   [0.5, 0.75]    # mAP@0.5, mAP@0.75
+  main_metric:      mAP@0.5
+
+checkpoint:
+  save_dir:         checkpoints/
+  save_best:        true
+  save_last:        true
+  metric:           mAP@0.5        # metric to determine best
+
+logging:
+  log_dir:          logs/
+  log_interval:     10             # log every N batches
+  eval_interval:    5              # evaluate every N epochs
+
+benchmark:
+  warmup_runs:      5
+  num_runs:         30
+  input_size:       [1, 3, 320, 320]
+
+# Actual classes from mini_coco dataset
+# COCO category IDs are non-contiguous — mapped to 0-9 internally
+# Class distribution (train): person=952, car=263, chair=260,
+#   bottle=154, motorcycle=110, dog=62, laptop=63, tv=77, bus=71, cat=50
+# Note: significant class imbalance — focal loss handles this
+classes:
+  - person        # COCO id: 1   | train: 952
+  - car           # COCO id: 3   | train: 263
+  - motorcycle    # COCO id: 4   | train: 110
+  - bus           # COCO id: 6   | train:  71
+  - cat           # COCO id: 17  | train:  50
+  - dog           # COCO id: 18  | train:  62
+  - bottle        # COCO id: 44  | train: 154
+  - chair         # COCO id: 62  | train: 260
+  - tv            # COCO id: 72  | train:  77
+  - laptop        # COCO id: 73  | train:  63
+
+# COCO id → model class index mapping (used in coco_dataset.py)
+coco_id_to_idx:
+  1:  0   # person
+  3:  1   # car
+  4:  2   # motorcycle
+  6:  3   # bus
+  17: 4   # cat
+  18: 5   # dog
+  44: 6   # bottle
+  62: 7   # chair
+  72: 8   # tv
+  73: 9   # laptop
